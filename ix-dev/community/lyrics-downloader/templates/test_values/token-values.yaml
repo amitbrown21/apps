@@ -1,0 +1,29 @@
+resources:
+  limits:
+    cpus: 1.0
+    memory: 512
+
+lyrics:
+  interval_hours: 12
+  concurrency: 1
+  web_ui_token: "test-token"
+  additional_envs: []
+
+network:
+  web_port:
+    bind_mode: published
+    port_number: 30072
+
+run_as:
+  user: 568
+  group: 568
+
+ix_volumes:
+  music: /opt/tests/mnt/music
+
+storage:
+  music:
+    type: ix_volume
+    ix_volume_config:
+      dataset_name: music
+      create_host_path: true
